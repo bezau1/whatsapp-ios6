@@ -111,8 +111,8 @@ jobs:
         run: |
           set -e
           rm -rf Resources/licenses && mkdir -p Resources/licenses
-          cp LICENSE Resources/licenses/Wazzup-LICENSE.txt
-          cp THIRD-PARTY-NOTICES.md Resources/licenses/THIRD-PARTY-NOTICES.txt
+          if [ -f LICENSE ]; then cp LICENSE Resources/licenses/Wazzup-LICENSE.txt; else echo "::warning::no LICENSE in the repository"; fi
+          if [ -f THIRD-PARTY-NOTICES.md ]; then cp THIRD-PARTY-NOTICES.md Resources/licenses/THIRD-PARTY-NOTICES.txt; else echo "::warning::no THIRD-PARTY-NOTICES.md in the repository"; fi
           cp vendor/mbedtls/LICENSE Resources/licenses/mbedtls-LICENSE.txt
           cp vendor/opus/COPYING Resources/licenses/opus-COPYING.txt
           cp vendor/monocypher/LICENCE.md Resources/licenses/monocypher-LICENCE.txt
