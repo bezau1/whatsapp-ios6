@@ -63,6 +63,7 @@ wa_client_state wa_client_poll(wa_client *c, int timeout_ms);
 // Convenience loop: connects (reconnecting on the expected post-pair drop) and polls until disconnected for real.
 void wa_client_run(wa_client *c);
 void wa_client_stop(wa_client *c);
+void wa_client_reconnect(wa_client *c);   // drop the socket and connect again
 
 wa_client_state wa_client_get_state(const wa_client *c);
 

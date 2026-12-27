@@ -115,6 +115,7 @@ wa_client_state wa_client_get_state(const wa_client *c) { return c ? c->state : 
 wa_device *wa_client_device(wa_client *c) { return c ? c->dev : NULL; }
 
 void wa_client_stop(wa_client *c) { if (c) c->stop = 1; }
+void wa_client_reconnect(wa_client *c) { if (c) c->reconnect_wanted = 1; }
 
 void wa_client_next_id(wa_client *c, char *out, size_t cap)
 {
