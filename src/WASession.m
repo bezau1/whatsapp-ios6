@@ -51,6 +51,8 @@ NSString *const WASessionCallAudioPacket = @"WASessionCallAudioPacket";
 @property (nonatomic) BOOL syncing;
 @property (nonatomic, strong) NSTimer *heartbeatTimer;
 @property (nonatomic) NSTimeInterval lastMessageTime;
+- (void)startHeartbeatMonitoring;
+- (void)tryFallbackConnections;
 @end
 
 static NSString *storePath(void) { return [WADocumentsPath() stringByAppendingPathComponent:@"wa6.store"]; }
